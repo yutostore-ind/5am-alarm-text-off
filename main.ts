@@ -18,6 +18,14 @@ if (line.length < 1 || line.length > MAX_ENTRY_CHARS || !line.trim()) {
 if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry line must stay one line");
 }
+// The brief asks for one text message ending with a period, with no
+// stray padding a half-asleep reader would have to look past.
+if (!line.endsWith(".")) {
+  throw new Error("entry line must end with a period");
+}
+if (line !== line.trim()) {
+  throw new Error("entry line must not start or end with whitespace");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
